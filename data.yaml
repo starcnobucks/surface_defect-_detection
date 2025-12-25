@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 7
+names: ['Oil Marks', 'Orange Peel', 'Paint sagging', 'Peel Off', 'Scratches', 'Water Marks', 'bubbling']
+
+roboflow:
+  workspace: sids-ncrf8
+  project: paint-defects-u2wuj
+  version: 6
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/sids-ncrf8/paint-defects-u2wuj/dataset/6

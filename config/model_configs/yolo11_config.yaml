@@ -1,0 +1,43 @@
+# YOLO11 Model Configuration
+
+model:
+  backbone: "CSPDarknet53"
+  neck: "PANet"
+  head: "YOLOv11Head"
+
+  # Anchor configuration
+  anchors:
+    - [10, 13, 16, 30, 33, 23]  # P3/8
+    - [30, 61, 62, 45, 59, 119]  # P4/16
+    - [116, 90, 156, 198, 373, 326]  # P5/32
+
+# Loss configuration
+loss:
+  class_loss_weight: 1.0
+  objectness_loss_weight: 1.0
+  box_loss_weight: 1.0
+  focal_loss: true
+  label_smoothing: 0.0
+
+# NMS configuration
+nms:
+  iou_threshold: 0.6
+  score_threshold: 0.001
+  max_detections: 300
+  multi_label: true
+
+# Data augmentation specific to YOLO
+augmentation:
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5

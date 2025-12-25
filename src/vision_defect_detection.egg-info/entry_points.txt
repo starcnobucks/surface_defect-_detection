@@ -1,0 +1,4 @@
+[console_scripts]
+defect-detector = src.inference.real_time_detector:main
+evaluate-model = scripts.evaluate_model:main
+train-model = scripts.train_model:main

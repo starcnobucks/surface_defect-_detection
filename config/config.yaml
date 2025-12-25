@@ -1,0 +1,77 @@
+# Main Configuration for Vision-Based Defect Detection System
+
+# Model Configuration
+model:
+  type: "yolo11"  # Options: yolo11, faster_rcnn, custom_cnn
+  version: "yolo11n"  # n, s, m, l, x
+  pretrained: true
+  num_classes: 5  # Number of defect classes
+  input_size: [640, 640]
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+
+# Dataset Configuration
+dataset:
+  name: "manufacturing_defects"
+  path: "./data/processed"
+  classes:
+    - "scratch"
+    - "dent"
+    - "crack"
+    - "discoloration"
+    - "good"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# Training Configuration
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: false
+    rotation: 15
+    brightness: 0.2
+    contrast: 0.2
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # auto, cpu, cuda, mps
+  mixed_precision: true
+  workers: 4
+  pin_memory: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  save_dir: "./results/logs"
+  tensorboard: true
+  wandb:
+    enabled: false
+    project: "defect-detection"
+    entity: "your-team"
+
+# Inference Configuration
+inference:
+  batch_size: 1
+  save_results: true
+  output_dir: "./results/predictions"
+  visualization: true
+  real_time:
+    fps_limit: 30
+    buffer_size: 1
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  max_image_size: "10MB"
+  allowed_formats: ["jpg", "jpeg", "png", "bmp"]
